@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Job Management | Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e141b] dark:text-slate-200 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">work</span>
+</div>
+<h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-tight">Admin Portal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-1" href="#">Manage Jobs</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Users</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Reports</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200" data-alt="Administrator user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9PLlbFIs4Edhfo358de-svGAAAJ7u21zq7JmtrJniHa8LS50trBT-tUcn12Tf3BG1WBlGw0-xvQq8OShLbNzfmoXzA5F4zLLTcSl7a00WFFRYQwAyajBycx5jVqNTlPO6prdEm6mD_e79niYHISr1SB4utB6-lHWQ-hA5TXI9PJB8VchkV_BgJ40P72e4ipdfHghda4ElWR3RHnbad1FfWmWrbTcCyo4TW-Rpqu3Gvg4bhxAOmNj073xJFv31DMvN-UkCZT9qR8I");'></div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 py-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#0e141b] dark:text-white text-4xl font-black leading-tight tracking-tight">Global Job Management</h1>
+<p class="text-[#4e7397] dark:text-slate-400 text-base font-normal">Oversee all active, closed, and flagged job postings across the platform.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 text-[#0e141b] dark:text-white text-sm font-bold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-900 border border-[#d0dbe7] dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Active Jobs</p>
+<span class="material-symbols-outlined text-primary">work</span>
+</div>
+<p class="text-[#0e141b] dark:text-white tracking-tight text-3xl font-bold">1,284</p>
+<p class="text-[#078838] text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5.2% from last month
+                </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-900 border border-[#d0dbe7] dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">New Postings Today</p>
+<span class="material-symbols-outlined text-primary">add_circle</span>
+</div>
+<p class="text-[#0e141b] dark:text-white tracking-tight text-3xl font-bold">42</p>
+<p class="text-[#078838] text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12% since yesterday
+                </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-900 border border-[#d0dbe7] dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Flagged for Review</p>
+<span class="material-symbols-outlined text-red-500">report</span>
+</div>
+<p class="text-[#0e141b] dark:text-white tracking-tight text-3xl font-bold">15</p>
+<p class="text-red-500 text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">priority_high</span> 3 critical issues
+                </p>
+</div>
+</div>
+<!-- Toolbar: Search and Filters -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-1 shadow-sm">
+<div class="flex flex-col md:flex-row gap-4 items-center">
+<div class="flex-1 w-full">
+<label class="flex flex-col w-full h-11">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus-within:border-primary transition-all">
+<div class="text-[#4e7397] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-[#0e141b] dark:text-white placeholder:text-[#4e7397] px-4 text-sm" placeholder="Search by job title or company name..."/>
+</div>
+</label>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+<button class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 border border-slate-200 dark:border-slate-700">
+<p class="text-[#0e141b] dark:text-white text-sm font-medium">All Statuses</p>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+<button class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 border border-slate-200 dark:border-slate-700">
+<p class="text-[#0e141b] dark:text-white text-sm font-medium">Priority</p>
+<span class="material-symbols-outlined">tune</span>
+</button>
+<button class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary text-white px-5 font-bold text-sm shadow-md shadow-primary/20">
+                        Apply Filter
+                    </button>
+</div>
+</div>
+<!-- Quick Chips -->
+<div class="flex gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs font-bold text-slate-400 uppercase flex items-center mr-2">Quick filters:</span>
+<button class="flex h-7 items-center justify-center px-3 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">Active Only</button>
+<button class="flex h-7 items-center justify-center px-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold border border-slate-200 dark:border-slate-700">Flagged</button>
+<button class="flex h-7 items-center justify-center px-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold border border-slate-200 dark:border-slate-700">Remote</button>
+</div>
+</div>
+<!-- Job Management Table -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-10 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Job Details</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Date Posted</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Reports</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary hover:underline cursor-pointer">Senior Frontend Developer</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">TechCorp Inc. • Remote</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-500">0</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors" title="Close Listing">
+<span class="material-symbols-outlined">block</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors" title="Delete Listing">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Flagged) -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors bg-red-50/30 dark:bg-red-900/10">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary hover:underline cursor-pointer">Crypto Trading Assistant</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Unknown Entity • London, UK</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                    Under Review
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 25, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-red-500 font-bold text-sm">
+<span class="material-symbols-outlined text-xs">warning</span> 8 Flags
+                                </div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1 bg-red-500 text-white rounded text-xs font-bold hover:bg-red-600 transition-colors">Take Action</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary hover:underline cursor-pointer">Product Designer (UX)</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Design Systems Co. • New York</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 23, 2023</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-500">2</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors" title="Close Listing">
+<span class="material-symbols-outlined">block</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors" title="Delete Listing">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary hover:underline cursor-pointer">Marketing Specialist</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">GrowthFlow • San Francisco</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                    Closed
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 20, 2023</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-500">0</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors" title="Re-open Listing">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors" title="Delete Listing">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700">
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                    Showing <span class="font-bold text-slate-700 dark:text-slate-200">1</span> to <span class="font-bold text-slate-700 dark:text-slate-200">4</span> of <span class="font-bold text-slate-700 dark:text-slate-200">1,284</span> results
+                </p>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center h-8 w-8 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-400">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded bg-primary text-white font-bold text-sm">1</button>
+<button class="flex items-center justify-center h-8 w-8 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 text-sm hover:bg-slate-100 transition-colors">2</button>
+<button class="flex items-center justify-center h-8 w-8 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 text-sm hover:bg-slate-100 transition-colors">3</button>
+<span class="mx-1 text-slate-400">...</span>
+<button class="flex items-center justify-center h-8 w-8 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 text-sm hover:bg-slate-100 transition-colors">128</button>
+<button class="flex items-center justify-center h-8 w-8 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Action Notification -->
+<div class="fixed bottom-6 right-6 flex items-center gap-4 bg-[#0e141b] text-white px-6 py-4 rounded-xl shadow-2xl border border-slate-800 animate-slide-up" style="display: none;">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<p class="text-sm font-medium">Job listing "Senior Frontend Developer" successfully closed.</p>
+</div>
+<button class="text-xs font-bold text-primary uppercase hover:text-white">Undo</button>
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</main>
+<footer class="max-w-[1200px] mx-auto px-6 py-10 mt-10 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="text-slate-400 text-xs">© 2023 JobPlatform Global Admin Suite. All rights reserved. Data encryption enabled.</p>
+</footer>
+</body></html>

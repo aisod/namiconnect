@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  name               String
+  email              String             @unique
+  passwordHash       String
+  role               String
+  status             String             @default("ACTIVE")
+  companyId          String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  applications       Application[]
+  auditEvents        AuditEvent[]       @relation("AuditActor")
+  company            Company?           @relation("CompanyMembers", fields: [companyId], references: [id])
+  createdOpportunities Opportunity[]    @relation("OpportunityCreator")
+  notifications      Notification[]
+  ownedCompany       Company?           @relation("CompanyOwner")
+  profile            Profile?
+  receivedMessages   Message[]          @relation("MessageRecipient")
+  savedOpportunities SavedOpportunity[]
+  sentMessages       Message[]          @relation("MessageSender")
+  sessions           SessionEvent[]     @relation("SessionApplicant")
+  sessionsAuth       Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Profile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  headline   String
+  location   String
+  phone      String?
+  bio        String
+  skills     String
+  resumePath String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Company {
+  id            String        @id @default(cuid())
+  ownerId       String        @unique
+  name          String
+  slug          String        @unique
+  description   String
+  industry      String
+  location      String
+  website       String?
+  logoColor     String        @default("#0f9f8d")
+  verified      Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  members       User[]        @relation("CompanyMembers")
+  opportunities Opportunity[]
+  owner         User          @relation("CompanyOwner", fields: [ownerId], references: [id])
+  sessions      SessionEvent[]
+}
+
+model Opportunity {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  title         String
+  type          String
+  status        String             @default("DRAFT")
+  companyId     String
+  createdById   String
+  location      String
+  remoteMode    String
+  summary       String
+  description   String
+  requirements  String
+  perks         String
+  deadline      DateTime?
+  startDate     DateTime?
+  endDate       DateTime?
+  capacity      Int?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  applications  Application[]
+  company       Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdBy     User               @relation("OpportunityCreator", fields: [createdById], references: [id])
+  messages      Message[]
+  savedBy       SavedOpportunity[]
+  sessions      SessionEvent[]
+}
+
+model Application {
+  id            String            @id @default(cuid())
+  opportunityId String
+  userId        String
+  status        String            @default("SUBMITTED")
+  coverNote     String
+  resumePath    String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  opportunity   Opportunity       @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  sessions      SessionEvent[]
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([opportunityId, userId])
+}
+
+model SavedOpportunity {
+  id            String      @id @default(cuid())
+  opportunityId String
+  userId        String
+  createdAt     DateTime    @default(now())
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([opportunityId, userId])
+}
+
+model Message {
+  id            String       @id @default(cuid())
+  senderId      String
+  recipientId   String
+  opportunityId String?
+  body          String
+  readAt        DateTime?
+  createdAt     DateTime     @default(now())
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id])
+  recipient     User         @relation("MessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  sender        User         @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  category  String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SessionEvent {
+  id            String        @id @default(cuid())
+  title         String
+  companyId     String
+  applicantId   String
+  opportunityId String?
+  applicationId String?
+  scheduledAt   DateTime
+  location      String
+  notes         String
+  status        String        @default("SCHEDULED")
+  createdAt     DateTime      @default(now())
+  applicant     User          @relation("SessionApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+  application   Application?  @relation(fields: [applicationId], references: [id])
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  opportunity   Opportunity?  @relation(fields: [opportunityId], references: [id])
+}
+
+model AuditEvent {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   String
+  createdAt  DateTime @default(now())
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
+}

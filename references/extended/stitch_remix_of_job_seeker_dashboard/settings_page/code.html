@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - JobPlatform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-fill .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#d0dbe7] dark:border-slate-800 bg-white dark:bg-background-dark px-6 md:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">JobPlatform</h2>
+</div>
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4e7397] flex border-none bg-[#e7edf3] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0e141b] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#e7edf3] dark:bg-slate-800 focus:border-none h-full placeholder:text-[#4e7397] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6">
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Find Jobs</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Applications</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Messages</a>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHWktM9CKWrY9fkwUqkqoGvQ0tVjX3BnUSTtU_qXkGQIfPk1g2ORw5Q0nGNq68RmkQ59WLbBxhXFddUWjwg6H826vypoCL-tmgdEO43QYewHfiYweXiJcKHVHFRldnwhm7ju7_xqOSdjth4UNuUtufuyyocPvy-QQ-Yl9kLNHrz1nyk8mBCfAwVEXC2mC1P9jaix665woITf_56v8N8-raS7c0OJHCAg87IO78iRaeQZUSkf-QkJ8R1ujjgcKtLd4sYF3DT1Nx8lE");'></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col md:flex-row max-w-[1200px] w-full px-4 md:px-10 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 flex flex-col shrink-0">
+<div class="flex flex-col gap-4 sticky top-24">
+<div class="flex flex-col mb-2">
+<h1 class="text-[#0e141b] dark:text-white text-xl font-bold leading-normal">Settings</h1>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm font-normal leading-normal">Manage your preferences</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary active-fill" href="#">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="text-sm font-semibold">Account Security</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#4e7397] dark:text-slate-300 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="text-sm font-medium">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#4e7397] dark:text-slate-300 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">privacy_tip</span>
+<span class="text-sm font-medium">Privacy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#4e7397] dark:text-slate-300 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="text-sm font-medium">Theme</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#4e7397] dark:text-slate-300 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">language</span>
+<span class="text-sm font-medium">Language</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Settings Sections -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Account Security Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-[#e7edf3] dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-[#e7edf3] dark:border-slate-800">
+<h2 class="text-[#0e141b] dark:text-white text-2xl font-black tracking-[-0.033em]">Account Security</h2>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm mt-1">Manage your password and authentication methods.</p>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<h3 class="text-[#0e141b] dark:text-white text-lg font-bold">Change Password</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="flex flex-col gap-2">
+<p class="text-[#0e141b] dark:text-slate-200 text-sm font-medium">Current Password</p>
+<input class="form-input w-full rounded-lg text-[#0e141b] dark:text-white border-[#d0dbe7] dark:border-slate-700 bg-slate-50 dark:bg-slate-800 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="Enter current password" type="password"/>
+</label>
+<div class="hidden md:block"></div>
+<label class="flex flex-col gap-2">
+<p class="text-[#0e141b] dark:text-slate-200 text-sm font-medium">New Password</p>
+<input class="form-input w-full rounded-lg text-[#0e141b] dark:text-white border-[#d0dbe7] dark:border-slate-700 bg-slate-50 dark:bg-slate-800 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="Enter new password" type="password"/>
+</label>
+<label class="flex flex-col gap-2">
+<p class="text-[#0e141b] dark:text-slate-200 text-sm font-medium">Confirm New Password</p>
+<input class="form-input w-full rounded-lg text-[#0e141b] dark:text-white border-[#d0dbe7] dark:border-slate-700 bg-slate-50 dark:bg-slate-800 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="Confirm new password" type="password"/>
+</label>
+</div>
+<div class="flex justify-end pt-2">
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-lg transition-colors">Update Password</button>
+</div>
+</div>
+</section>
+<!-- Notifications Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-[#e7edf3] dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-[#e7edf3] dark:border-slate-800">
+<h2 class="text-[#0e141b] dark:text-white text-2xl font-black tracking-[-0.033em]">Notifications</h2>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm mt-1">Control how you receive alerts and updates.</p>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between py-2">
+<div>
+<p class="text-[#0e141b] dark:text-white font-semibold">Job Alerts</p>
+<p class="text-[#4e7397] dark:text-slate-400 text-xs">Receive emails about new job openings that match your profile.</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 border-t border-[#e7edf3] dark:border-slate-800 pt-4">
+<div>
+<p class="text-[#0e141b] dark:text-white font-semibold">Application Updates</p>
+<p class="text-[#4e7397] dark:text-slate-400 text-xs">Get notified when an employer views your application.</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Theme Selection Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-[#e7edf3] dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-[#e7edf3] dark:border-slate-800">
+<h2 class="text-[#0e141b] dark:text-white text-2xl font-black tracking-[-0.033em]">Theme</h2>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm mt-1">Choose your preferred appearance for the platform.</p>
+</div>
+<div class="p-6 flex gap-4">
+<div class="flex-1 flex flex-col items-center p-4 border-2 border-primary bg-primary/5 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">light_mode</span>
+<p class="font-bold text-primary">Light</p>
+</div>
+<div class="flex-1 flex flex-col items-center p-4 border-2 border-transparent bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:border-slate-300 dark:hover:border-slate-600 transition-all">
+<span class="material-symbols-outlined text-[#4e7397] dark:text-slate-300 text-3xl mb-2">dark_mode</span>
+<p class="font-bold text-[#0e141b] dark:text-slate-300">Dark</p>
+</div>
+<div class="flex-1 flex flex-col items-center p-4 border-2 border-transparent bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:border-slate-300 dark:hover:border-slate-600 transition-all">
+<span class="material-symbols-outlined text-[#4e7397] dark:text-slate-300 text-3xl mb-2">devices</span>
+<p class="font-bold text-[#0e141b] dark:text-slate-300">System</p>
+</div>
+</div>
+</section>
+<!-- Danger Zone Section -->
+<section class="bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-200 dark:border-red-900 overflow-hidden mb-10">
+<div class="p-6 border-b border-red-200 dark:border-red-900">
+<h2 class="text-danger text-2xl font-black tracking-[-0.033em]">Danger Zone</h2>
+<p class="text-red-700 dark:text-red-400 text-sm mt-1">Irreversible actions regarding your account.</p>
+</div>
+<div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<p class="text-[#0e141b] dark:text-white font-bold">Delete Account</p>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm max-w-md">Once you delete your account, all of your data, including job applications and profile details, will be permanently removed.</p>
+</div>
+<button class="bg-danger hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg transition-colors whitespace-nowrap">Delete My Account</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-[#e7edf3] dark:border-slate-800 py-8 px-6 mt-auto">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="text-sm">© 2023 JobPlatform Inc.</span>
+</div>
+<div class="flex gap-6 text-sm font-medium text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

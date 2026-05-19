@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post Job | JobPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-input:focus {
+            border-color: #197fe6;
+            ring: 2px solid #197fe6;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-[#0e141b] dark:text-slate-50">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0e141b] dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">JobPortal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Jobs</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Candidates</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Messages</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal hover:bg-primary/90 transition-all">
+<span class="truncate">Employer Profile</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200" data-alt="Employer profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtDZvQ9-EpAHrqXZaI6SdvwP2TTfHf2RTmY2RHN-mtwrKna-pv7aQCTilwcVtYj6L4C8rkOXY7w5qPxtRDABv1t6lUNMAxFolsFsVZhx8eqlu5-Sus27858AcBI-sqTNMId0z5UMa2VgujUDd1yesgjly5rdag3qW1OQUTKxAJyhzK7Hwevfh3aKvsuTyub-8AzQUiQTNBK76BtkzdNB4_x8PktQrfprWXK976ctf8-cY8UlZsk_TPh2x_gAE6lCUT7auYQ_EwKLM");'></div>
+</div>
+</header>
+<main class="max-w-[960px] mx-auto py-8 px-6">
+<!-- Page Heading -->
+<div class="mb-8">
+<h1 class="text-[#0e141b] dark:text-slate-50 text-4xl font-black leading-tight tracking-[-0.033em]">Post a New Job</h1>
+<p class="text-[#4e7397] dark:text-slate-400 text-base font-normal leading-normal mt-2">Fill in the details below to find your next great hire.</p>
+</div>
+<!-- Progress Bar Section -->
+<div class="bg-white dark:bg-slate-900 border border-[#e7edf3] dark:border-slate-800 rounded-xl p-6 mb-8 shadow-sm">
+<div class="flex flex-col gap-3">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-[#0e141b] dark:text-slate-200 text-base font-semibold leading-normal">Step 2: Job Description</p>
+<p class="text-[#0e141b] dark:text-slate-400 text-sm font-medium">50% Complete</p>
+</div>
+<div class="rounded-full bg-[#d0dbe7] dark:bg-slate-700 h-2 overflow-hidden">
+<div class="h-full bg-primary" style="width: 50%;"></div>
+</div>
+<p class="text-[#4e7397] dark:text-slate-400 text-sm font-normal">Next: Preview &amp; Post</p>
+</div>
+</div>
+<!-- Form Container -->
+<div class="space-y-8">
+<!-- Section: Basic Information -->
+<div class="bg-white dark:bg-slate-900 border border-[#e7edf3] dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<h2 class="text-[#0e141b] dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-6 py-5 border-b border-[#e7edf3] dark:border-slate-800">Basic Information</h2>
+<div class="p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-[#0e141b] dark:text-slate-200 text-sm font-semibold">Job Title</span>
+<input class="form-input w-full rounded-lg border border-[#d0dbe7] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0e141b] dark:text-slate-50 h-12 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="e.g. Senior Software Engineer" value="Senior Product Designer"/>
+<span class="text-xs text-[#4e7397] dark:text-slate-500">A clear title helps attract the right candidates.</span>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-[#0e141b] dark:text-slate-200 text-sm font-semibold">Category</span>
+<select class="form-select w-full rounded-lg border border-[#d0dbe7] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0e141b] dark:text-slate-50 h-12 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+<option>Design &amp; Creative</option>
+<option>Software Engineering</option>
+<option>Marketing</option>
+<option>Sales</option>
+<option>Customer Success</option>
+</select>
+</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-[#0e141b] dark:text-slate-200 text-sm font-semibold">Location</span>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4e7397]">location_on</span>
+<input class="form-input w-full rounded-lg border border-[#d0dbe7] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0e141b] dark:text-slate-50 h-12 pl-10 pr-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="City, State or Remote"/>
+</div>
+</label>
+<div class="flex flex-col gap-2">
+<span class="text-[#0e141b] dark:text-slate-200 text-sm font-semibold">Employment Type</span>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-primary bg-primary/10 text-primary text-sm font-semibold">Full-time</button>
+<button class="px-4 py-2 rounded-full border border-[#d0dbe7] dark:border-slate-700 text-[#4e7397] dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Part-time</button>
+<button class="px-4 py-2 rounded-full border border-[#d0dbe7] dark:border-slate-700 text-[#4e7397] dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Contract</button>
+<button class="px-4 py-2 rounded-full border border-[#d0dbe7] dark:border-slate-700 text-[#4e7397] dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Internship</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Job Description -->
+<div class="bg-white dark:bg-slate-900 border border-[#e7edf3] dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<div class="px-6 py-5 border-b border-[#e7edf3] dark:border-slate-800 flex justify-between items-center">
+<h2 class="text-[#0e141b] dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em]">Job Description</h2>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-500 uppercase tracking-wider">Rich Text Enabled</span>
+</div>
+<div class="p-6">
+<div class="flex flex-col gap-2">
+<!-- Toolbar Mockup -->
+<div class="flex items-center gap-1 p-2 border border-[#d0dbe7] dark:border-slate-700 border-b-0 rounded-t-lg bg-slate-50 dark:bg-slate-800">
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">format_bold</span>
+</button>
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">format_italic</span>
+</button>
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">format_list_bulleted</span>
+</button>
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">format_list_numbered</span>
+</button>
+<div class="w-[1px] h-6 bg-slate-300 dark:bg-slate-600 mx-1"></div>
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">link</span>
+</button>
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-xl">image</span>
+</button>
+</div>
+<!-- Content Area -->
+<textarea class="form-textarea w-full min-h-[300px] rounded-b-lg border border-[#d0dbe7] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0e141b] dark:text-slate-200 p-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-y" placeholder="Describe the role, responsibilities, and qualifications..."></textarea>
+</div>
+</div>
+</div>
+<!-- Footer Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-[#e7edf3] dark:border-slate-800 mt-10">
+<button class="w-full sm:w-auto px-6 h-12 rounded-lg border border-[#d0dbe7] dark:border-slate-700 text-[#0e141b] dark:text-slate-200 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Save Draft
+                </button>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-8 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0e141b] dark:text-slate-200 font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span>
+                        Preview
+                    </button>
+<button class="w-full sm:w-auto px-10 h-12 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2">
+                        Continue
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Extra Help/Info Section -->
+<div class="mt-12 p-6 bg-primary/5 dark:bg-primary/10 rounded-xl border border-primary/20 flex gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">info</span>
+<div>
+<h4 class="text-primary font-bold text-sm">Need help posting?</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Our talent specialists are here to help you optimize your job listing for the best candidates. <a class="text-primary hover:underline font-medium" href="#">Read our guide on effective job posts.</a></p>
+</div>
+</div>
+</main>
+<footer class="mt-20 py-10 border-t border-[#e7edf3] dark:border-slate-800 text-center">
+<p class="text-sm text-[#4e7397] dark:text-slate-500">© 2024 JobPortal. Designed for hiring success.</p>
+</footer>
+</body></html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports &amp; Analytics | Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-full min-h-screen">
+<!-- Side Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark hidden lg:flex flex-col sticky top-0 h-screen">
+<div class="p-6 flex flex-col gap-8 h-full">
+<div class="flex gap-3 items-center">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#0e141b] dark:text-white text-base font-bold leading-tight">Admin Panel</h1>
+<p class="text-[#4e7397] dark:text-slate-400 text-xs font-normal">Job Platform MVP</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 grow">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="text-sm font-medium">Jobs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2">
+<div class="size-8 rounded-full bg-slate-200" data-alt="Avatar of the admin user" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJUfWK7TvSbIIgSgMb3tKhjuDCIyDHevuZCs2MUkrqpJh-o25MptsK2u4fnIJ9uBjcJ8Iag3oCGt4W2wgB15jOE_Jo7mNeUvMbZz6-ojxaa6lbO3RSeE3DJUFb0JX-r5T1f4KgLFwrJh5mkRQIV_ndMtvhSEySXJjYPmZBAz4smGr3vnbfDGcC3BX-DNFLv4KNlMhG6klBlmqQizgC94P43IMJ2CORhMZgFncneE-UZxVw-ct__VgjQdp3f8HPE5cKVedG5BSkdHk');"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-semibold truncate dark:text-white">Sarah Jenkins</p>
+<p class="text-xs text-slate-500 truncate dark:text-slate-400">sarah.j@platform.com</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top Navbar -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-8 py-4 sticky top-0 z-10">
+<div class="flex items-center gap-8 flex-1">
+<h2 class="text-lg font-bold tracking-tight dark:text-white">Reports &amp; Analytics</h2>
+<div class="max-w-md flex-1">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" placeholder="Search reports, metrics..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="p-8 flex flex-col gap-8">
+<!-- Breadcrumbs & Heading -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Admin</a>
+<span>/</span>
+<span class="text-slate-900 dark:text-white">Reports &amp; Analytics</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="max-w-2xl">
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Platform Performance</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Real-time overview of user growth, job trends, and conversion rates across all sectors.</p>
+</div>
+<!-- Date Picker Component (Custom Mini Version) -->
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 flex items-center gap-4 shadow-sm">
+<div class="flex items-center gap-2 px-2 border-r border-slate-200 dark:border-slate-700 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-xl">calendar_today</span>
+<span>Oct 1, 2023 - Oct 31, 2023</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-white px-2">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Signups</p>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-2xl font-bold mt-2 dark:text-white">24,592</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Jobs</p>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">+5.4%</span>
+</div>
+<p class="text-2xl font-bold mt-2 dark:text-white">1,842</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Placements</p>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">+18%</span>
+</div>
+<p class="text-2xl font-bold mt-2 dark:text-white">648</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Conversion Rate</p>
+<span class="text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-500/10 px-2 py-0.5 rounded-full">-2.1%</span>
+</div>
+<p class="text-2xl font-bold mt-2 dark:text-white">35.2%</p>
+</div>
+</div>
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Line Chart: New Signups -->
+<div class="lg:col-span-8 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-base font-bold dark:text-white">New Signups Trend</h3>
+<p class="text-xs text-slate-500">Daily registration volume for candidates and employers.</p>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-slate-50 dark:bg-slate-700 rounded text-xs font-medium">
+<span class="size-2 rounded-full bg-primary"></span> Candidates
+                                </div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-slate-50 dark:bg-slate-700 rounded text-xs font-medium">
+<span class="size-2 rounded-full bg-slate-300 dark:bg-slate-500"></span> Employers
+                                </div>
+</div>
+</div>
+<!-- Mockup Line Chart -->
+<div class="h-64 flex items-end gap-1 relative pt-4">
+<!-- Background Grid Lines -->
+<div class="absolute inset-x-0 top-0 h-full flex flex-col justify-between py-4 pointer-events-none">
+<div class="border-t border-slate-100 dark:border-slate-700 w-full"></div>
+<div class="border-t border-slate-100 dark:border-slate-700 w-full"></div>
+<div class="border-t border-slate-100 dark:border-slate-700 w-full"></div>
+<div class="border-t border-slate-100 dark:border-slate-700 w-full"></div>
+</div>
+<!-- Visualizing Line Trend with a high-end SVG path approach mockup -->
+<svg class="absolute inset-0 w-full h-full px-2" preserveaspectratio="none" viewbox="0 0 1000 200">
+<path d="M0,180 Q100,160 200,140 T400,120 T600,80 T800,100 T1000,40" fill="none" stroke="#197fe6" stroke-width="3"></path>
+<path d="M0,190 Q100,185 200,170 T400,160 T600,150 T800,155 T1000,140" fill="none" stroke="#94a3b8" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Points -->
+<circle cx="400" cy="120" fill="#197fe6" r="4"></circle>
+<circle cx="800" cy="100" fill="#197fe6" r="4"></circle>
+</svg>
+<div class="w-full flex justify-between mt-4 text-[10px] font-bold text-slate-400 absolute bottom-0 translate-y-full pt-2">
+<span>OCT 01</span>
+<span>OCT 07</span>
+<span>OCT 14</span>
+<span>OCT 21</span>
+<span>OCT 28</span>
+<span>OCT 31</span>
+</div>
+</div>
+</div>
+<!-- Pie Chart: Jobs by Category -->
+<div class="lg:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col">
+<div class="mb-6">
+<h3 class="text-base font-bold dark:text-white">Jobs by Category</h3>
+<p class="text-xs text-slate-500">Industry distribution of active listings.</p>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center gap-6">
+<!-- Pie Chart Mockup -->
+<div class="relative size-40">
+<svg class="size-full -rotate-90" viewbox="0 0 32 32">
+<circle cx="16" cy="16" fill="transparent" r="16" stroke="#197fe6" stroke-dasharray="45 100" stroke-width="32"></circle>
+<circle cx="16" cy="16" fill="transparent" r="16" stroke="#10b981" stroke-dasharray="25 100" stroke-dashoffset="-45" stroke-width="32"></circle>
+<circle cx="16" cy="16" fill="transparent" r="16" stroke="#f59e0b" stroke-dasharray="15 100" stroke-dashoffset="-70" stroke-width="32"></circle>
+<circle cx="16" cy="16" fill="transparent" r="16" stroke="#64748b" stroke-dasharray="15 100" stroke-dashoffset="-85" stroke-width="32"></circle>
+</svg>
+<div class="absolute inset-4 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center">
+<p class="text-xl font-black dark:text-white">1,8k</p>
+</div>
+</div>
+<div class="w-full grid grid-cols-2 gap-y-3">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">Technology (45%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium">Healthcare (25%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-amber-500"></span>
+<span class="text-xs font-medium">Finance (15%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-500"></span>
+<span class="text-xs font-medium">Others (15%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bar Chart: Applications vs. Placements -->
+<div class="lg:col-span-7 bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-base font-bold dark:text-white">Applications vs. Placements</h3>
+<p class="text-xs text-slate-500">Weekly conversion metrics per industry vertical.</p>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">View Detailed Report</button>
+</div>
+<div class="space-y-6 h-64 flex flex-col justify-between">
+<!-- Industry Row 1 -->
+<div class="flex items-center gap-4">
+<span class="w-20 text-xs font-bold text-slate-500 truncate">Tech</span>
+<div class="flex-1 h-8 flex gap-1">
+<div class="h-full bg-primary/20 rounded-r border-r-2 border-primary" style="width: 80%"></div>
+<div class="h-full bg-emerald-500/20 rounded-r border-r-2 border-emerald-500" style="width: 25%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">31% Rate</span>
+</div>
+<!-- Industry Row 2 -->
+<div class="flex items-center gap-4">
+<span class="w-20 text-xs font-bold text-slate-500 truncate">Medical</span>
+<div class="flex-1 h-8 flex gap-1">
+<div class="h-full bg-primary/20 rounded-r border-r-2 border-primary" style="width: 60%"></div>
+<div class="h-full bg-emerald-500/20 rounded-r border-r-2 border-emerald-500" style="width: 45%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">75% Rate</span>
+</div>
+<!-- Industry Row 3 -->
+<div class="flex items-center gap-4">
+<span class="w-20 text-xs font-bold text-slate-500 truncate">Retail</span>
+<div class="flex-1 h-8 flex gap-1">
+<div class="h-full bg-primary/20 rounded-r border-r-2 border-primary" style="width: 90%"></div>
+<div class="h-full bg-emerald-500/20 rounded-r border-r-2 border-emerald-500" style="width: 15%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">16% Rate</span>
+</div>
+<!-- Industry Row 4 -->
+<div class="flex items-center gap-4">
+<span class="w-20 text-xs font-bold text-slate-500 truncate">Logistics</span>
+<div class="flex-1 h-8 flex gap-1">
+<div class="h-full bg-primary/20 rounded-r border-r-2 border-primary" style="width: 40%"></div>
+<div class="h-full bg-emerald-500/20 rounded-r border-r-2 border-emerald-500" style="width: 20%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">50% Rate</span>
+</div>
+<div class="flex justify-center gap-4 pt-2">
+<div class="flex items-center gap-1">
+<div class="size-3 bg-primary/20 border-r border-primary"></div>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Applications</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="size-3 bg-emerald-500/20 border-r border-emerald-500"></div>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Placements</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Action / Notifications Column -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Calendar / Filter Widget -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-bold dark:text-white">Active Filters</p>
+<button class="text-xs text-primary font-bold">Clear All</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-xs font-medium">
+                                    Region: North America
+                                    <span class="material-symbols-outlined text-sm cursor-pointer hover:text-rose-500">close</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-xs font-medium">
+                                    Status: Verified
+                                    <span class="material-symbols-outlined text-sm cursor-pointer hover:text-rose-500">close</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-xs font-medium">
+                                    Job Type: Full-time
+                                    <span class="material-symbols-outlined text-sm cursor-pointer hover:text-rose-500">close</span>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg text-xs font-medium text-slate-500 hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">add</span> Add Filter
+                                </button>
+</div>
+</div>
+<!-- Top Performing Regions Table -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex-1">
+<h3 class="text-base font-bold dark:text-white mb-4">Top Performing Regions</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold dark:text-white">San Francisco, CA</p>
+<p class="text-xs text-slate-400">342 Hires this month</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold dark:text-white">Austin, TX</p>
+<p class="text-xs text-slate-400">210 Hires this month</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold dark:text-white">New York, NY</p>
+<p class="text-xs text-slate-400">198 Hires this month</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-amber-500">trending_flat</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold dark:text-white">Seattle, WA</p>
+<p class="text-xs text-slate-400">145 Hires this month</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-emerald-500">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+<h3 class="text-base font-bold dark:text-white">Detailed Segment Analysis</h3>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-white">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-900/50 text-[10px] font-black uppercase tracking-wider text-slate-400">
+<th class="px-6 py-4">Industry Segment</th>
+<th class="px-6 py-4">Growth Index</th>
+<th class="px-6 py-4">Avg. Salary Range</th>
+<th class="px-6 py-4">Active Seekers</th>
+<th class="px-6 py-4">Retention %</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="px-6 py-4 font-bold dark:text-white">Software Engineering</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1 text-emerald-500"><span class="material-symbols-outlined text-sm">arrow_upward</span> 18.2%</span></td>
+<td class="px-6 py-4 text-slate-500">$95k - $160k</td>
+<td class="px-6 py-4 text-slate-500">12,400</td>
+<td class="px-6 py-4 text-slate-500">92%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1 rounded transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="px-6 py-4 font-bold dark:text-white">Nursing &amp; Healthcare</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1 text-emerald-500"><span class="material-symbols-outlined text-sm">arrow_upward</span> 24.5%</span></td>
+<td class="px-6 py-4 text-slate-500">$70k - $110k</td>
+<td class="px-6 py-4 text-slate-500">8,900</td>
+<td class="px-6 py-4 text-slate-500">96%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1 rounded transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="px-6 py-4 font-bold dark:text-white">Data Analysis</td>
+<td class="px-6 py-4"><span class="flex items-center gap-1 text-amber-500"><span class="material-symbols-outlined text-sm">trending_flat</span> 1.2%</span></td>
+<td class="px-6 py-4 text-slate-500">$85k - $140k</td>
+<td class="px-6 py-4 text-slate-500">5,100</td>
+<td class="px-6 py-4 text-slate-500">88%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1 rounded transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<footer class="mt-auto p-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400 flex justify-between items-center">
+<p>© 2023 Jobly Platform. Built for efficient workforce management.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">System Status</a>
+<a class="hover:text-primary" href="#">API Documentation</a>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Jobs | JobPortal</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-[#0e141b] dark:text-slate-50 transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 bg-white dark:bg-[#1a2530] px-4 md:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V44Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">JobPortal</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4e7397] flex border-none bg-[#e7edf3] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white focus:ring-0 h-full placeholder:text-[#4e7397] px-4 rounded-r-lg pl-2 text-base font-normal" placeholder="Search saved jobs..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8 items-center">
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Find Jobs</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Companies</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">My Applications</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Saved Jobs</a>
+</div>
+<button class="hidden sm:flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold transition-all hover:bg-primary/90 shadow-md">
+<span class="truncate">Post a Job</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbhTJ0WSjYV1ywgpfQxVMqhSHKqk6mg4g0-pNLy6jedAoGV9wt0Pj2OT2NCbQUKR_FnRm8CYMwnaDehUZX7wmZR5sTPE6604UTjgxP0ZogHW-TsKfDesi-DzrjnWKArZ-qVAtqs1uD00yhiv9tcZfkjTkd7OMqRxCQyim02RKdGXN14xMyrPLm5GMZQCeMOxOzd8MqptajMW9bDdzQOoIuKhRFGgbl_E6eQPyIyi-E9yWAhifmizIImHdlr2JzLdM7LzNkkZUDpJg");'></div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] px-4">
+<!-- Page Heading Section -->
+<div class="flex flex-wrap items-end justify-between gap-4 py-4 mb-2">
+<div class="flex min-w-72 flex-col gap-1">
+<p class="text-[#0e141b] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Saved Jobs</p>
+<p class="text-[#4e7397] dark:text-slate-400 text-base font-normal">You have 12 jobs saved for later application</p>
+</div>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 px-6 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white text-sm font-bold hover:bg-[#d7e1ea] dark:hover:bg-slate-700 transition-colors">
+<span class="truncate">Browse Jobs</span>
+</button>
+</div>
+<!-- Tabs Section -->
+<div class="pb-3 sticky top-[65px] bg-background-light dark:bg-background-dark z-40 pt-2">
+<div class="flex border-b border-[#d0dbe7] dark:border-slate-700 px-2 gap-8 overflow-x-auto no-scrollbar">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-[#0e141b] dark:text-white pb-[13px] pt-4 whitespace-nowrap" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">All Saved (12)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4e7397] pb-[13px] pt-4 hover:text-primary transition-colors whitespace-nowrap" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Expiring Soon (3)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4e7397] pb-[13px] pt-4 hover:text-primary transition-colors whitespace-nowrap" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Recently Added (5)</p>
+</a>
+</div>
+</div>
+<!-- Toolbar / Controls -->
+<div class="flex flex-wrap items-center justify-between gap-3 px-2 py-4">
+<div class="flex items-center gap-3">
+<div class="flex bg-white dark:bg-[#1a2530] border border-[#e7edf3] dark:border-slate-700 rounded-lg p-1">
+<button class="p-2 text-[#0e141b] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors flex items-center gap-2 px-3">
+<span class="material-symbols-outlined">sort</span>
+<span class="text-xs font-bold uppercase">Date Saved</span>
+</button>
+<div class="w-[1px] bg-[#e7edf3] dark:bg-slate-700 mx-1"></div>
+<button class="p-2 text-[#0e141b] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors flex items-center gap-2 px-3">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="text-xs font-bold uppercase">Filter</span>
+</button>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 gap-2 text-sm font-bold px-4 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="truncate">Clear List</span>
+</button>
+</div>
+<!-- Job Cards List -->
+<div class="flex flex-col gap-4 py-2">
+<!-- Card 1 -->
+<div class="group flex flex-col md:flex-row items-stretch justify-between gap-6 rounded-xl bg-white dark:bg-[#1a2530] p-6 shadow-sm border border-[#e7edf3] dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">New</span>
+<p class="text-[#4e7397] dark:text-slate-400 text-xs font-medium uppercase">Saved 2 hours ago</p>
+</div>
+<p class="text-[#0e141b] dark:text-white text-xl font-bold leading-tight group-hover:text-primary transition-colors">Senior Product Designer</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">corporate_fare</span>
+<span>DesignCo</span>
+</div>
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>San Francisco, CA (Remote)</span>
+</div>
+<div class="flex items-center gap-1.5 text-primary text-sm font-medium">
+<span class="material-symbols-outlined text-base">payments</span>
+<span>$140k - $180k</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 mt-2">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-primary text-white gap-2 text-sm font-bold shadow-sm hover:shadow-primary/20 hover:translate-y-[-1px] transition-all">
+<span class="truncate">Apply Now</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-[#4e7397] dark:text-slate-400 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl mr-2">bookmark_remove</span>
+                                        Remove
+                                    </button>
+</div>
+</div>
+<div class="hidden md:block w-40 bg-center bg-no-repeat aspect-square bg-cover rounded-xl border border-slate-100 dark:border-slate-800" data-alt="Modern tech company office interior with neon signage" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNyq9nFvbNJRrNUlGc5okZZFPC146cpo1iN9IQzr0rVuG0HPT0IkxtC1a3qhsaP5u83zfS6jUd-JeHdMr-4ZADDmr-YvdFWTQMrFJxjh-Nq7-a3xS-3yCr6l4uSZTytiGkEAiAeoEZuF-vtNd-yUdgAeDWnkohsdt9fvKYZ3mKaHEtN3ROXj0rao2dWg9mXX-eUCAfRonahwncm38by0Th1kbkHU0s3lV4UjhlCSKpiwaYm_xoOlJrEOoU62IFtKvu9F4rt3vNcn4");'></div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col md:flex-row items-stretch justify-between gap-6 rounded-xl bg-white dark:bg-[#1a2530] p-6 shadow-sm border border-[#e7edf3] dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Expiring Soon</span>
+<p class="text-[#4e7397] dark:text-slate-400 text-xs font-medium uppercase">Saved 3 days ago</p>
+</div>
+<p class="text-[#0e141b] dark:text-white text-xl font-bold leading-tight group-hover:text-primary transition-colors">Lead Frontend Engineer (React)</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">corporate_fare</span>
+<span>Streamline Tech</span>
+</div>
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>New York, NY</span>
+</div>
+<div class="flex items-center gap-1.5 text-primary text-sm font-medium">
+<span class="material-symbols-outlined text-base">payments</span>
+<span>$160k - $210k</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 mt-2">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-primary text-white gap-2 text-sm font-bold shadow-sm hover:shadow-primary/20 hover:translate-y-[-1px] transition-all">
+<span class="truncate">Apply Now</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-[#4e7397] dark:text-slate-400 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl mr-2">bookmark_remove</span>
+                                        Remove
+                                    </button>
+</div>
+</div>
+<div class="hidden md:block w-40 bg-center bg-no-repeat aspect-square bg-cover rounded-xl border border-slate-100 dark:border-slate-800" data-alt="Dynamic software engineering workspace background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBc2j7No2BQimiLvfm2Nr84r39mAdOWWVPI-Bf6mybZcOjDE1K_izR4TwRebf7n4BIz_f1wMfNfRBXrTRjtHv4_jwxg-VfmoiW3qlZZzAWdrKjixyc020P4UjlO36nLYSuUX1uIMYGnV2aLkcf5uD7-Ss3w6almOArQATCjZQMnU7ORwgBxUkENlSvQ7Mzh8XXklEQEeNrEV2-CJxPxbBp6MnJkm8zYEpsDBqRlVOQkc0w91-ZLHnFXr0GqNPWknh-AbgEMmaBV04o");'></div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col md:flex-row items-stretch justify-between gap-6 rounded-xl bg-white dark:bg-[#1a2530] p-6 shadow-sm border border-[#e7edf3] dark:border-slate-800 hover:shadow-md transition-shadow opacity-90">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-[#4e7397] dark:text-slate-400 text-xs font-medium uppercase">Saved 1 week ago</p>
+</div>
+<p class="text-[#0e141b] dark:text-white text-xl font-bold leading-tight group-hover:text-primary transition-colors">UX Researcher</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">corporate_fare</span>
+<span>Insightly Labs</span>
+</div>
+<div class="flex items-center gap-1.5 text-[#4e7397] dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Austin, TX (Remote)</span>
+</div>
+<div class="flex items-center gap-1.5 text-primary text-sm font-medium">
+<span class="material-symbols-outlined text-base">payments</span>
+<span>$120k - $150k</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 mt-2">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-primary text-white gap-2 text-sm font-bold shadow-sm hover:shadow-primary/20 hover:translate-y-[-1px] transition-all">
+<span class="truncate">Apply Now</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-[#4e7397] dark:text-slate-400 hover:bg-[#e7edf3] dark:hover:bg-slate-800 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl mr-2">bookmark_remove</span>
+                                        Remove
+                                    </button>
+</div>
+</div>
+<div class="hidden md:block w-40 bg-center bg-no-repeat aspect-square bg-cover rounded-xl border border-slate-100 dark:border-slate-800" data-alt="Abstract colorful design pattern for research team" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyx7t44bv3huBRx3pFUoUr8zD3X8L5ThFEAe9PtnZSC2mt_P9s99SrVe835TMZ9StEk4WxiYC76TFjIM3FsteSUi2TK7vDN0xCpqLootBugxabtGLYwaVh-ZcLVBvVvJS0VApmbVmG10PhmqHo-5S5jR7ZBU0UEBVreF35Ub1xGS0UksnG76pV_1V4h6qGe3ukvKCKrzxC2VRoWqxF2byzC-BRnszHyJrcQd65GInf3slaxdierJEZwrSUfRdF-7BZzjkQiAPFuqE");'></div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center gap-2 mt-12 mb-8">
+<button class="flex items-center justify-center h-10 w-10 rounded-lg border border-[#e7edf3] dark:border-slate-700 text-[#4e7397] hover:bg-white dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-lg bg-primary text-white font-bold">1</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-lg border border-[#e7edf3] dark:border-slate-700 text-[#4e7397] hover:bg-white dark:hover:bg-slate-800">2</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-lg border border-[#e7edf3] dark:border-slate-700 text-[#4e7397] hover:bg-white dark:hover:bg-slate-800">3</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-lg border border-[#e7edf3] dark:border-slate-700 text-[#4e7397] hover:bg-white dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer for SEO/Context -->
+<footer class="bg-white dark:bg-[#1a2530] border-t border-[#e7edf3] dark:border-slate-800 py-10 px-4 md:px-10 mt-auto">
+<div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-primary opacity-80">
+<div class="size-5">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="font-bold text-sm">JobPortal MVP</span>
+</div>
+<div class="flex gap-8 text-[#4e7397] text-xs font-medium">
+<a class="hover:text-primary" href="#">Help Center</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+<p class="text-[#4e7397] text-xs">© 2024 JobPortal. All rights reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

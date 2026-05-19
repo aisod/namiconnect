@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employer Dashboard | Recruitment Portal</title>
+<!-- Tailwind CSS with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#197fe6",
+              "background-light": "#f6f7f8",
+              "background-dark": "#111921",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex font-display">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col fixed h-full z-20">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">work</span>
+</div>
+<div>
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Employer Hub</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal">Recruitment Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">add_box</span>
+<span class="text-sm">Post a Job</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">list_alt</span>
+<span class="text-sm">Manage Listings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">person_search</span>
+<span class="text-sm">Candidate Search</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">add</span>
+                Post a Job
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- Top Navbar -->
+<header class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">Employer Dashboard</h2>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 text-sm transition-all placeholder:text-slate-500" placeholder="Search candidates or jobs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold text-slate-900 dark:text-white leading-none">James Wilson</p>
+<p class="text-xs text-slate-500 mt-1">Acme Tech HR</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-slate-100 dark:border-slate-800" data-alt="professional corporate headshot profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt7UwYqNdeVBdJBLXai_PJ3Rm6PFz4CEcqWdY5E9Ov5Idmn9wib9HVhyX3Z1etjuPKGlntBQ6HXSVV09Ue2hqXRzqXigM8gPy2ObL8RWbgQawVKx4T-AAX6uwzMBH1uKWpB03BhQ5fiuEVJ-s8NNKg0dEsh7gYy8HWp6XVQutr-anFwAoo4gdM8bjf9F8CCO1wpK9Mt3jf16OzH4qIN-j9ine8To64ySA0Y0AmCUlw-LB6qp0-UzGGThjk2LYldEvqTg4k1eLoV30');"></div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm group hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-primary">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> 2%
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Active Job Posts</p>
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white mt-1">12</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm group hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-emerald-50 dark:bg-emerald-900/30 rounded-lg text-emerald-600">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> 15%
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Applicants</p>
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white mt-1">428</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm group hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-amber-50 dark:bg-amber-900/30 rounded-lg text-amber-600">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> 5%
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">New Messages</p>
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white mt-1">15</h3>
+</div>
+</section>
+<!-- Recent Activity Table -->
+<section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold">Recent Activity</h2>
+<button class="text-primary text-sm font-semibold hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto @container">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Candidate</th>
+<th class="px-6 py-4 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Applied Role</th>
+<th class="px-6 py-4 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Date Applied</th>
+<th class="px-6 py-4 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Table Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center" data-alt="avatar of Alex Rivera" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCu5YYWrrcrB_zsl-DuaL3Pr8Cql6IVaTXdt5VRnxTwI5AVtk8KWLN6BHCt_LrBTKXx_50nznbnwOhy-ewkAT-7OL4Zsc4K5LxRHF9SP1Kqe8G117vqBzaJYdTGf3SdIEOwNOd51fGBDNrKKWKy2tfzOQt2qXAki1n2bmV1dLPmY-CxVWddV2GnOIEHYNUZC0r7ypEsAuKckaQvhssNsNOGYWJkoYYbHtJsky9k7u6cyvwT28DBrsVzH-eAMtZpNah95yerTSFwnJ0');"></div>
+<span class="font-medium text-slate-900 dark:text-white">Alex Rivera</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Senior Frontend Developer</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-500 text-sm">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">New</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-bold text-sm">View Profile</button>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center" data-alt="avatar of Sarah Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_iODeK0ysdTfZE0bOLIkDX_uCbEj4eMmh1scLwfwwLCiwFXRV-W5RUefrn8CGvxQSPp0eVOlyQa-5lZOWKpeet1tvaAlU82U8rNFie7lyh3m8YTzvmORWffnebXC4YS70uh-9qVK85X6AxMqqHN2Ywij-Zet4Z7SV8SZOl2FokIqDFwnGiCFbxxxPnngKoNXrNwxovmKQ3IfNe7vLj2Nb3FPCodftMjhDNVQHkqa0kLmzD7fzCOUGMvIn8_0Jn6yeK0oXA_CI2rc');"></div>
+<span class="font-medium text-slate-900 dark:text-white">Sarah Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">UX Designer</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-500 text-sm">Oct 23, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200">Interviewing</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-bold text-sm">View Profile</button>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center" data-alt="avatar of Marcus Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4MSZN7sBfE-9E4SsWAr4yr7KsqbNtiJmftKgdpCSsHdmVHM80zJaSZA_SjZVWr4dOmWQQ6gJR2967v0pIzO3PQLraiC_Wb1tBxXDq8dZn1x10ffRwdifOGosVPEruxcSbED_N4HBvnqX4phAO9fpXhnslwqqx_YU3rwuy-9vBbEkqEaigteLmplk7nllX3vXpnhWDFeqMkXNUIjP7aviYZnebe5CeUmMRSGXN9HvrjOA3xGZNXhIJtkjssgthEKswgxROHlQ_mEs');"></div>
+<span class="font-medium text-slate-900 dark:text-white">Marcus Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Product Manager</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-500 text-sm">Oct 22, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">Reviewed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-bold text-sm">View Profile</button>
+</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center" data-alt="avatar of Jordan Lee" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDp3vIPz_ZZRO3IMqVVq8MU33qltHj5AcgnLSXuB8exAwXIoBS0ekDLFntc9acxarEz5oDHvd6zVJpASI_veCPgW8s_YBEFEnUi6Rq2PO0oTfCbqR4UboSL34ydUp5lV3cO2W04O2q5o4xC6nQ2rjytbHlzXsB69HFnfQ4Qm_HPb1WHn-EPVhzkqC8O15xpqB74V8oE9pmasNoV4hC7qD8d7Ilk6virhZDjw1qgWQYNVfEG1dNR3YwXYj9SBVmwHbvW6TcnnyMLZNQ');"></div>
+<span class="font-medium text-slate-900 dark:text-white">Jordan Lee</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">QA Engineer</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-500 text-sm">Oct 21, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-bold text-sm">View Profile</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Action Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">
+<div class="bg-gradient-to-br from-primary to-blue-700 p-8 rounded-2xl text-white shadow-lg relative overflow-hidden group">
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-9xl">rocket_launch</span>
+<h3 class="text-xl font-bold mb-2">Boost your reach</h3>
+<p class="text-white/80 mb-6 max-w-sm">Featured listings receive up to 5x more applications. Promote your top job openings today.</p>
+<button class="px-6 py-2.5 bg-white text-primary font-bold rounded-lg hover:bg-slate-100 transition-colors">Promote Listings</button>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-2xl shadow-sm relative overflow-hidden group">
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-slate-100 dark:text-slate-800 text-9xl">help_outline</span>
+<h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">Recruitment Assistant</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-6 max-w-sm">Need help drafting a job description? Use our AI-powered tool to get started quickly.</p>
+<button class="px-6 py-2.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-lg hover:opacity-90 transition-colors">Try AI Tool</button>
+</div>
+</section>
+</div>
+</main>
+</body></html>

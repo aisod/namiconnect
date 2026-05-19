@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employer Profile - JobPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">JobPortal</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 focus:border-none h-full placeholder:text-slate-400 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search companies or jobs" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Find Jobs</a>
+<a class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Companies</a>
+<a class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Salaries</a>
+<a class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Post a Job</a>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white px-3 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white px-3 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="Small circular user profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeIK0iDNC_a5us-c3F20uJu1aZiF7nHdnpOVbwYKatj15xm2DkUg7s6H5RTJILR2rDi9V3Pli0tp5btvg2knlF2VCnOIoH0NqtJLG_nnmMU2-VcD_XvUcy9TJETEUrQ34WJh4dkOaTNwJR0b1LesPtdDl68SmBH0rxAGhqaPK888PPNABG_ngHFO3jtRfKiMbhjXlfk3Y8GHL4Hn5mXu2Na9LzOf0Yyc_LxfMtycH29ymR3nC2M-WiRlCaE9WUw_07snN21DfrqJc");'></div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto">
+<div class="px-4 py-8 lg:px-40">
+<div class="max-w-[1200px] mx-auto">
+<!-- Profile Header -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm overflow-hidden mb-6 border border-slate-200 dark:border-slate-800">
+<!-- Banner -->
+<div class="h-48 bg-gradient-to-r from-primary to-blue-400 relative" data-alt="Blue abstract geometric gradient banner pattern">
+<div class="absolute -bottom-12 left-8">
+<div class="bg-white dark:bg-slate-800 p-1 rounded-xl shadow-md border border-slate-100 dark:border-slate-700">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-32" data-alt="TechFlow Solutions minimalist modern company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeh1T10XRCSS26UR5G2L-CMuJFuvkAMWEIi2HQv3YYMy5ktkJckd5GpYEtnolbWI58Kipq6iDq455HAKWxcBgM2DHEys7gtv7dj8zbMTy1OR9IH464ou80-ITI0vtwb3rGIBGKrmYLfDHCuMJXJhBIqJ6wD-3T0xtlA7IkPW-3uNcvjTX4VpysaQItWj_-OyH79oEc84yU2z3uwcSTsysmo_A55xb9T-T7kyXWHCZcf1CD3MhJkAe_I3XC0d_LofgygbxYj2GWtbc");'></div>
+</div>
+</div>
+</div>
+<div class="pt-16 pb-6 px-8 flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">TechFlow Solutions</h1>
+<div class="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">category</span> Technology
+                                        </p>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> San Francisco, CA
+                                        </p>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">group</span> 500-1,000 employees
+                                        </p>
+</div>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-bold hover:bg-slate-200 transition-colors flex-1 md:flex-none">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span>Edit Profile</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold hover:bg-blue-600 transition-colors flex-1 md:flex-none">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Post a Job</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-8 border-t border-slate-100 dark:border-slate-800">
+<div class="flex gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-3 pt-4" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">About</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 hover:text-slate-700 transition-colors" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Jobs (12)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 hover:text-slate-700 transition-colors" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Life at TechFlow</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 hover:text-slate-700 transition-colors" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Reviews</p>
+</a>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Content Column -->
+<div class="lg:col-span-2 space-y-6">
+<!-- About Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold">About TechFlow Solutions</h2>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+<div class="text-slate-600 dark:text-slate-400 space-y-4 leading-relaxed">
+<p>TechFlow Solutions is a leading innovator in enterprise software development. Founded with the mission to streamline digital workflows, we empower businesses across the globe with cutting-edge cloud infrastructure and AI-driven analytics tools.</p>
+<p>Our culture thrives on curiosity, collaboration, and continuous improvement. We believe in building a diverse team that reflects the global community we serve. Join us as we redefine the future of workplace productivity.</p>
+</div>
+</div>
+<!-- Current Openings -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold">Current Openings (12)</h2>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View all</a>
+</div>
+<!-- Job Card 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">Senior Backend Engineer (Go/Kubernetes)</h3>
+<div class="flex flex-wrap gap-4 mt-2 text-slate-500 dark:text-slate-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">location_on</span> Remote / San Francisco</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">payments</span> $150k – $220k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">schedule</span> Full-time</span>
+</div>
+</div>
+<button class="rounded-lg bg-primary/10 text-primary px-4 py-2 text-sm font-bold hover:bg-primary hover:text-white transition-all">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">Lead Product Designer</h3>
+<div class="flex flex-wrap gap-4 mt-2 text-slate-500 dark:text-slate-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">location_on</span> San Francisco, CA</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">payments</span> $140k – $190k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">schedule</span> Full-time</span>
+</div>
+</div>
+<button class="rounded-lg bg-primary/10 text-primary px-4 py-2 text-sm font-bold hover:bg-primary hover:text-white transition-all">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">Content Marketing Manager</h3>
+<div class="flex flex-wrap gap-4 mt-2 text-slate-500 dark:text-slate-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">location_on</span> Hybrid</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">payments</span> $110k – $150k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">schedule</span> Full-time</span>
+</div>
+</div>
+<button class="rounded-lg bg-primary/10 text-primary px-4 py-2 text-sm font-bold hover:bg-primary hover:text-white transition-all">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Column -->
+<div class="space-y-6">
+<!-- Contact Details Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Contact Details</h3>
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Website</p>
+<a class="text-primary text-sm font-medium hover:underline flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-base">language</span> www.techflow.io
+                                            </a>
+</div>
+<div class="flex flex-col gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Email</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base">mail</span> careers@techflow.io
+                                            </p>
+</div>
+<div class="flex flex-col gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Phone</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base">phone</span> +1 (555) 012-3456
+                                            </p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Headquarters</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base">location_on</span> 101 Market St, San Francisco
+                                            </p>
+</div>
+</div>
+</div>
+<!-- Social Media Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Social Media</h3>
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="flex gap-4">
+<a class="size-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-primary hover:text-white transition-all" href="#">
+<svg class="size-5 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="size-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-primary hover:text-white transition-all" href="#">
+<svg class="size-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="size-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-primary hover:text-white transition-all" href="#">
+<svg class="size-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+<!-- Quick Stats -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-4">Company Profile</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Founded</span>
+<span class="text-slate-900 dark:text-white font-medium">2015</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Industry</span>
+<span class="text-slate-900 dark:text-white font-medium">Software Dev</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Ownership</span>
+<span class="text-slate-900 dark:text-white font-medium">Privately Held</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Revenue</span>
+<span class="text-slate-900 dark:text-white font-medium">$100M - $500M</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 px-10">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between gap-8">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 text-primary font-bold text-xl">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span>JobPortal</span>
+</div>
+<p class="text-slate-500 text-sm max-w-xs">Connecting the world's best talent with the most innovative companies. Building the future of work, together.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-10">
+<div class="flex flex-col gap-3">
+<p class="text-slate-900 dark:text-white font-bold text-sm">For Candidates</p>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Browse Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Career Advice</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Job Alerts</a>
+</div>
+<div class="flex flex-col gap-3">
+<p class="text-slate-900 dark:text-white font-bold text-sm">For Employers</p>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Post a Job</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Hiring Solutions</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Employer Branding</a>
+</div>
+<div class="flex flex-col gap-3">
+<p class="text-slate-900 dark:text-white font-bold text-sm">Company</p>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Contact</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-slate-400 text-xs">© 2023 JobPortal MVP. All rights reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

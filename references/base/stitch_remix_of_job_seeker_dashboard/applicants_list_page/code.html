@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applicants List - JobPlatform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e141b] dark:text-white transition-colors duration-300">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 px-10 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">JobPlatform</h2>
+</div>
+<div class="flex items-center gap-9">
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Jobs</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Applicants</a>
+<a class="text-[#0e141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Messages</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200" data-alt="User profile avatar of the recruiter" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAD33LorLYYmrgsy3csSy3Tr_6ABJH24FDfxRE66ShBLRxbnTqoQcmxiCzJOuyj-759uccZlrohs2ptmfwXU8AbDgW418NeHHEDqc2-NTELgyIdzEC6uIZyk99tLjWkXBttGTWTnKg8i5Kf-892PQFu8uW86SRyjTT1CVAmfYkkyYoFXwwo_JJANWWmMLIhGLHt0C_ACL2gMXSvit95HvPzF1aS8EVIU44y4A7EFAROaMh7dLRpShCKhdV07w7u_uqMTlaUBNSwWoY");'></div>
+</div>
+</header>
+<main class="flex flex-1 flex-col items-center py-8">
+<div class="layout-content-container flex flex-col w-full max-w-[1200px] px-6">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 py-2">
+<a class="text-[#4e7397] dark:text-slate-400 text-sm font-medium leading-normal flex items-center gap-1 hover:text-primary" href="#">
+<span class="material-symbols-outlined text-sm">work</span> Jobs
+                        </a>
+<span class="text-[#4e7397] dark:text-slate-500 text-sm font-medium leading-normal">/</span>
+<span class="text-[#0e141b] dark:text-white text-sm font-medium leading-normal">Senior UI Designer</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 py-4">
+<div class="flex min-w-72 flex-col gap-1">
+<h1 class="text-[#0e141b] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Senior UI Designer - Applicants</h1>
+<p class="text-[#4e7397] dark:text-slate-400 text-base font-normal leading-normal">Manage and review 128 candidate applications for this role</p>
+</div>
+<div class="flex gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#e7edf3] dark:bg-slate-800 text-[#0e141b] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined mr-2 text-lg">download</span>
+<span class="truncate">Export CSV</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined mr-2 text-lg">add</span>
+<span class="truncate">Add Applicant</span>
+</button>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="mt-4">
+<div class="flex border-b border-[#d0dbe7] dark:border-slate-800 px-0 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">All Applicants (128)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4e7397] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Shortlisted (24)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4e7397] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Under Review (86)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4e7397] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Rejected (18)</p>
+</a>
+</div>
+</div>
+<!-- Search and Bulk Actions -->
+<div class="flex flex-wrap justify-between items-center py-6 gap-4">
+<div class="flex-1 min-w-[300px] max-w-md">
+<label class="flex flex-col h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-[#d0dbe7] dark:border-slate-800">
+<div class="text-[#4e7397] flex bg-white dark:bg-slate-900 items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full flex-1 border-none bg-white dark:bg-slate-900 text-[#0e141b] dark:text-white focus:ring-0 h-full placeholder:text-[#4e7397] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search by name, skills, or location..."/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-[#4e7397] dark:text-slate-400">Actions:</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-3 bg-white dark:bg-slate-900 border border-[#d0dbe7] dark:border-slate-800 text-[#0e141b] dark:text-white text-xs font-bold gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-green-600">check_circle</span> Shortlist
+                            </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-3 bg-white dark:bg-slate-900 border border-[#d0dbe7] dark:border-slate-800 text-[#0e141b] dark:text-white text-xs font-bold gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-red-500">cancel</span> Reject
+                            </button>
+</div>
+</div>
+<!-- Applicants Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-[#d0dbe7] dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#e7edf3] dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+<th class="px-6 py-4 w-12">
+<input class="rounded text-primary focus:ring-primary h-4 w-4 border-slate-300" type="checkbox"/>
+</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4e7397] dark:text-slate-400">Applicant Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4e7397] dark:text-slate-400">Match Score</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4e7397] dark:text-slate-400">Applied Date</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4e7397] dark:text-slate-400">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4e7397] dark:text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7edf3] dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary h-4 w-4 border-slate-300" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-100" data-alt="Portrait of Sarah Jenkins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCx_VvNkLEBZJN7Y_oTcqfcnAGUG93CDgLId2NKNfgNQgY2BV4oPLiSxdBQEtok7IUNQEjT_eV0ojUHJWYexQ6l8xn3W_RCXw-uGfMlXVvI0klLf4d7MZIg-hlqVU2m8EZr72_1z2xr7hoXdIZeoWeQ6La_3Uq-1Bvl5dTuwCxg-aUxzkJaotxwRS0md4r3YqvqB9UsgnKXqXbKj9ieXhYT4inLOxWdQSUKfvC3nTK0QpNsK5jDPxgSI8obe4Yi5Ylenf2RQg8uadg')"></div>
+<div>
+<p class="font-bold text-[#0e141b] dark:text-white group-hover:text-primary transition-colors">Sarah Jenkins</p>
+<p class="text-xs text-[#4e7397] dark:text-slate-400">San Francisco, CA</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 bg-[#e7edf3] dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+<span class="text-sm font-bold text-primary">95%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-[#0e141b] dark:text-slate-300">Oct 12, 2023</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Shortlisted
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#4e7397] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary h-4 w-4 border-slate-300" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-100" data-alt="Portrait of Marcus Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuClfUKUrnYOAje68JnL9BO739MJKkBMG9ZxD4NurS2wZZ8Xih95vuG45tiYIbRJAAYM3YOLIDKHPkXCNy9nkQd3OSLriHE4iidEbK389ZCMkBN_gnYzWoHjSRg38hZarwPqKpuBprN6eSLduEGyxmsB9uqoc4nCpilD72KTXml34d74WJkkDSwDia-e46h4rakKlF7Epy5kgjWyJKVo7J4zDQ6jp-w5l9IB4MTSNDpmT8Rl1bDoLhVMqroYMptXpno7XxYb9AsjOaE')"></div>
+<div>
+<p class="font-bold text-[#0e141b] dark:text-white group-hover:text-primary transition-colors">Marcus Chen</p>
+<p class="text-xs text-[#4e7397] dark:text-slate-400">New York, NY</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 bg-[#e7edf3] dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+<span class="text-sm font-bold text-primary">88%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-[#0e141b] dark:text-slate-300">Oct 11, 2023</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                                            Under Review
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#4e7397] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary h-4 w-4 border-slate-300" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-100" data-alt="Portrait of Elena Rodriguez" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoPZRA0JWBMGZXdMAsFKDidToVW19J45CaM4DzK7abvS_je3wUZ5DgMzHTbzDNMz6v3sc_qK-AEyAq9YnP0qED3FmeCXIm8wBe0YNTeKBZwRelzWq2iK4w2CE3bT81UDTLcr11cPF-ERP6HyPiVLIUoioUQqgbqeYYfpjdHbpzOedEJ_UUPgCugnPUOQQK09P42rSx5r1vlFMdZKlZNjoAXOxTbObyKLLc5kpxxLVyD3eJoOUInzTZg91pMDFEVPOH71uFiqUVuWw')"></div>
+<div>
+<p class="font-bold text-[#0e141b] dark:text-white group-hover:text-primary transition-colors">Elena Rodriguez</p>
+<p class="text-xs text-[#4e7397] dark:text-slate-400">Austin, TX</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 bg-[#e7edf3] dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[72%]"></div>
+</div>
+<span class="text-sm font-bold text-primary">72%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-[#0e141b] dark:text-slate-300">Oct 10, 2023</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">
+                                            New
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#4e7397] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary h-4 w-4 border-slate-300" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-100" data-alt="Portrait of David Kim" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAenF-0CH77YDFcyCX23j8KikW3N-Nt4OP5HBp_fbiDcqSRu5fqCDc7W5bu-Vk2GdCRMqYo-_TXG0ojgJVjpNNgEphq5KKml49w1epoRG4NQUdjNdccxQRDxu10rK8zuAaRiff0helwncKEOWZHXc0AZqgKcV39kBx2VK7JrPpBNaqQ4I-HoEMtPdumjn5vqvq1t0V2cBek7ADwlnFeM2yVylOQI1eJygCzdzRDV-m4wShhVWnMW33bK7b-njjjFEJsJtldnYlgQVI')"></div>
+<div>
+<p class="font-bold text-[#0e141b] dark:text-white group-hover:text-primary transition-colors">David Kim</p>
+<p class="text-xs text-[#4e7397] dark:text-slate-400">Seattle, WA</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 bg-[#e7edf3] dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+<span class="text-sm font-bold text-primary">45%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-[#0e141b] dark:text-slate-300">Oct 09, 2023</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                                            Rejected
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-[#4e7397] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-[#e7edf3] dark:border-slate-800 flex items-center justify-between bg-slate-50/30 dark:bg-slate-800/20">
+<p class="text-sm text-[#4e7397] dark:text-slate-400">Showing <span class="font-medium text-[#0e141b] dark:text-white">1</span> to <span class="font-medium text-[#0e141b] dark:text-white">10</span> of <span class="font-medium text-[#0e141b] dark:text-white">128</span> candidates</p>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-slate-800 border border-[#d0dbe7] dark:border-slate-700 text-[#0e141b] dark:text-white hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-primary text-white font-bold text-sm">1</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-slate-800 border border-[#d0dbe7] dark:border-slate-700 text-[#0e141b] dark:text-white hover:bg-slate-50 transition-colors">2</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-slate-800 border border-[#d0dbe7] dark:border-slate-700 text-[#0e141b] dark:text-white hover:bg-slate-50 transition-colors">3</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-slate-800 border border-[#d0dbe7] dark:border-slate-700 text-[#0e141b] dark:text-white hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

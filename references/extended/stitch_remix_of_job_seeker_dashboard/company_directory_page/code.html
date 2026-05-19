@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Company Directory | JobPlatform</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar Component -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">JobPlatform</h2>
+</div>
+<div class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Jobs</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary py-1" href="#">Companies</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Resources</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-slate-200 dark:border-slate-700">
+<div class="text-slate-400 flex bg-slate-50 dark:bg-slate-800 items-center justify-center pl-4 pr-1">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-0 text-sm placeholder:text-slate-400 pl-2" placeholder="Quick search..." value=""/>
+</div>
+</label>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all">
+<span>Sign In</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVNoYZvPy9uvkHZQZiqOTMrRfVAGtB5rStYsZf_oko7rrRqHDXtZhjAsygy2IzrvQ-WWug7hi_532LqUNtqVFqL48v9-kGBowGyMoY9sa8CGjW9RY5dRrqeoX5MXWlsrmKtJBBaAlVrauWtgmqHjQ1Iy3Foqe-S-RQzKfb8ueBvuwPM33erI7W7QLe_QcI2xumzf6yNJMP18Dor-clV7GwrfwK542rr0MlSTL_IDbAy8362BNfYgDTVEHVqXdYjZO5tJx2qTlNjJk");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-10 px-4 sm:px-10 md:px-20 xl:px-40">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-8">
+<!-- PageHeading Component -->
+<div class="flex flex-wrap justify-between items-end gap-4 px-4">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Company Directory</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-normal">Explore top employers and find your next career move on our platform.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                                Advanced Filter
+                            </button>
+</div>
+</div>
+<!-- SearchBar Component -->
+<div class="px-4">
+<div class="flex flex-col md:flex-row gap-3 w-full bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<label class="flex flex-col flex-1 h-12">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-slate-700 focus-within:border-primary transition-colors">
+<div class="text-slate-400 flex items-center justify-center pl-4 pr-1">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full border-none bg-transparent text-slate-900 dark:text-white focus:ring-0 h-full placeholder:text-slate-400 pl-2 text-base font-normal" placeholder="Search by company name or industry keyword" value=""/>
+</div>
+</label>
+<button class="h-12 px-8 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+                                Search Employers
+                            </button>
+</div>
+</div>
+<!-- Chips Component -->
+<div class="flex items-center gap-3 px-4 flex-wrap">
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium mr-2">Filter by:</span>
+<button class="flex h-10 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 hover:border-primary transition-colors">
+<p class="text-slate-700 dark:text-slate-200 text-sm font-medium">Industry</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 hover:border-primary transition-colors">
+<p class="text-slate-700 dark:text-slate-200 text-sm font-medium">Location</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 hover:border-primary transition-colors">
+<p class="text-slate-700 dark:text-slate-200 text-sm font-medium">Company Size</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-x-2 rounded-full bg-primary/10 border border-primary/20 px-5">
+<p class="text-primary text-sm font-bold">Active Openings</p>
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<button class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors underline underline-offset-4">
+                            Clear all
+                        </button>
+</div>
+<!-- ImageGrid Component (Employer Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-4">
+<!-- Card 1 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="TechCorp professional logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDb6fn6-PgAnu6Ro9hWIqgCl8Ccxilur3y8Het9XvdFC1XjVfk72yeqlci4dsYwUZHS-YWD3ymhFglFhWpfwlBpymnfnkrsFB3YTy3UbhtoxEHSzZqnfddiHAM9-1uFw1mznn0GB1xFiLApzXjp7LjqYYovBny3d6mA4YSgDhXKs5TbMkM2L8mOq2NrUU7fx-fDaFHQP_jCwwee3-w4v-1pL8qAzjsT6Ci6h8acq5RKKd66OkxGCtk0kq_7PCgMo5WBGeymgd9Acak");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">TechCorp</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Information Tech</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    12 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="GreenEnergy renewable energy logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4BZg9b05piM_FvoVWD7dhF8KJh_oYDUC5o2vWDPyaNgtCh8xz85vQjMH-hUb0wZQVUdiSVNa0tAziJIkGAt9McRGO6mFd-trUO3zFafRbPtw9oBaS9YUjQe6XBNCrA549_CzBpEZWCAYxYpvZA1k28bvlvtOhb5pl74TqK7rgHSrW4eCiTI5yr_HPXsMtFpFg2XruKvdkj8pfP3-Oup6KeW1Wi2c3eAZAfNdkdxSx3P7tVU-AcOlN0UVDkCPOVE0GGAAMUeKtjOE");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">GreenEnergy</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Renewable Energy</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    5 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="HealthPlus healthcare group logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzi05CJnxw7se8hDqmoVsrmFQYsc19GpOvNipAyVK90mwPICubI_6shRIPuglFY6Hp5ki7FNBqcRtLBNtVjXKSGOVC7C8C0vzgTQjIVpZtHRxfoq7i0Q_SZjX2Lnvk_796QXPQtIBgQOvoX2HB9Ny0b-WO4XnB-6Sj9EKyxke1NH7I2MvAXKy4sBhNkg6dMWz8_7gAPLB0Y4fLNQg8kxVHdO4TWVulzEGTOhm_t8966xOZCwiSfHt7hMNbdbMy-NgtOKpcac_oiZY");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">HealthPlus</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Healthcare</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    24 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="FinSolutions banking group logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAm6QMQi0C9bvfq6VHl83cAAQLlHARUFSj96lgD8ij27JzI2ige1gUSebwWp07hIdOasO_Kr8aDjxpSP180-SOTTws0cWFxNe4BQkcnmRFTgzaFkvYj34BAcSWcrmvdassMu4muaaIQPvy81yzC0cWNvclghPd8wCIPSkx-FltAgLDOHstJ8gBJw4t96ZHjE8rVgvCbPe1XhNinmFDe9e07M3WTtrpp8ykLfWqYqftJarR57GF7sG5rgQsJOGZT-3dsX_xE-lDYjBs");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">FinSolutions</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Finance</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    8 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 5 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="EduBuild education services logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0YQ-sFcjm6-tJ-UnBkyxKzCWx4sYunqoUzLDL-0Rfs9KXhy6NfJ2Wi4kWudi0bya028OjrOPNpO-IviGr1CsykKfc6h63UizoGOQcV1l2lzWBRroFqSy_o3-JjMFVKnCKIaMG0FdTbt_Q2k8qG6U4L6ixBC8pI3MwcJURWkJoco5feDMsSEkx3m4i64qhlV8-b9dPbXkU7zb6kQfaD7NTBBZDwz1465WwZZkTcrFfZPbO1toRmEAB9Zvl4EnbnWOj_4cJZtAP-Kc");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">EduBuild</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Education</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    15 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 6 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="LogiTrack shipping logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIoENj9bwyN-GoV5VLGRteohtcZDP-0-3Ru_9Vdtkd4ZFkc3QADUFFL5Q_s6CGhIMGtpUvzHU8owPlRk_Y9pu9l9pSovejQU8GRV914uBd2JWADYcXYiNr8EW9sRVa5dGyrbf57i70ptOwGz-yntcbxUTYT2AF_lLaDlWucj1YzBIpWwW5I3Y5aydeOVx8LI4AOfevsKlXrIkx6KZZZGzjHn5cIN9dvT9TfnNHe54A_kozzkr48JUI6kXoa1hfO2pUTutYO9EgAXE");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">LogiTrack</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Logistics</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    3 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 7 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="RetailMax commerce logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAGm193mVKV4CQiS7Ybr4It9skAxTFzvCoyGxP7yU3aOVw4HbRemyvmBDB1tnvuQfN6F_f0v9TzkTmB5Ud1VI8QnttFT6ZIX9xOKZWmUjMGBfbOPiCbmlRGgIV1KYaJ9zdaoJ8Odq9WrLhzPE4gKO-97tFoolvxn1k1R3pWYoNz--XG0q91qmpEvFYnrIY1GRpOATH0wxOdm51VPt07eZ0q5iq9LnlvG8nuJ5bMhjH_LrH7rj3LwvkUPj8WOQ6hv04WiroZyQxQkU");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">RetailMax</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Retail</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    42 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+<!-- Card 8 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-primary hover:shadow-xl transition-all p-5">
+<div class="w-20 h-20 mb-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex items-center justify-center border border-slate-100 dark:border-slate-700 group-hover:bg-primary/5 transition-colors">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-md" data-alt="BuildIt construction firm logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-vvQUjx0Xxa7VHbZ-IzquBlLN6RInZTm2fONhCzckyTN7n6C75gn5FThPathBPViqrTun_GgUYYYvN2-JD-03k3fWDeiRxymAIGny0zyUhFRXFKW_vysaFOmZ37xye8Bq8K3bz7V1qBMFkiSOlc20vL6sH0fT481LyvmKjUu1hVmZqt6WGK9dcsZX9omA4MTz5a6Com4k4OiQjkztongpdl7rb7hiVR1SQGEdPdNk7MIv2grZvhC2BYev44Cn-HclK0rB18iQYA4");'></div>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">BuildIt</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold">Construction</span>
+</div>
+<div class="flex items-center gap-2 mt-auto text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-base">work</span>
+                                    7 active openings
+                                </div>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary/5 text-primary text-sm font-bold border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                View Profile
+                            </button>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="flex flex-col items-center justify-center py-8 gap-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Showing 8 of 142 companies</p>
+<div class="flex gap-2">
+<button class="flex items-center justify-center size-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-primary text-white font-bold">1</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary transition-colors">2</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary transition-colors">3</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 px-40">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-[1200px] mx-auto">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined">apartment</span>
+<span class="text-sm">© 2024 JobPlatform Directory. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Employer Portal</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

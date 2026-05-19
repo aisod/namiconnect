@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Messages - JobPlatform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-bubble-received {
+            border-radius: 12px 12px 12px 0px;
+        }
+        .message-bubble-sent {
+            border-radius: 12px 12px 0px 12px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e141b] dark:text-slate-100">
+<div class="flex flex-col h-screen overflow-hidden">
+<!-- Header Section -->
+<header class="flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 py-3 shrink-0">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs><clippath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clippath></defs>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">JobPlatform</h2>
+</div>
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Jobs</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Applications</a>
+<a class="text-sm font-medium text-primary" href="#">Messages</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Profile</a>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDoZXgfrR6bnmGwZPRxXBAHmAy7nxVrvf1sOCaylzVUeE3lrEOayNOJUOG6WUzfvNNmBS1_arm3MUjUtSKs9ssbZ0WIw1UdXAWnCy3Y9rq7nPcFMLRtwaVrfKv-ewQkiy3GrCV0fWUnrYpXd_UDZvdTH0u92j--2kbSfDtgWcYHs3xXDcHfP1n7Hq-SfHqdYHxvrZgcwS4VnadjbIgqpEPXpiojSuhaE2pxS4b6LsB7DXZnmPD481s7TiLXjXCfRbpbQi8sxEwWGlQ");'></div>
+</nav>
+</header>
+<!-- Main Workspace -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Pane: Conversations List -->
+<aside class="w-80 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold">Messages</h1>
+<button class="text-primary hover:bg-primary/10 p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+</div>
+<!-- Search Bar Component -->
+<div class="relative">
+<label class="flex flex-col w-full h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-slate-800">
+<div class="text-slate-500 flex items-center justify-center pl-3" data-icon="search">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-sm placeholder:text-slate-500 px-3" placeholder="Search conversations..." value=""/>
+</div>
+</label>
+</div>
+<!-- Category Tabs -->
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="px-3 py-1 rounded-full bg-primary text-white text-xs font-medium">All</button>
+<button class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">Unread</button>
+<button class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">Archived</button>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-1 overflow-y-auto">
+<!-- Active List Item -->
+<div class="flex items-center gap-3 px-4 py-4 bg-primary/5 border-l-4 border-primary cursor-pointer">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Sarah Jenkins professional portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmOeBcKy9qTwCO4-6s_wpBd3rk6qtoya4qE3zH-jV5jrpx3_OA53x1Ns0zlY-pPjJ95Uzh1Zt9CHMLgd3KKWM5kztwSnseZ04OFhwZVSO8wcHWYsQvm8zdpMAaAsm6dB0axrJqASea17xbIkkFOxq9vfkP3uvnD6C19DN_VyYLkGvqjTindRlya1yTACCAZTqdrwzWkTJO40CI80CDPUlZg-N6399vq8rIw5t2i7tNgccNZk94tjbKNUbLceQHaRo60tkwourfhhI");'></div>
+<div class="absolute bottom-0 right-0 size-3 rounded-full bg-green-500 border-2 border-white dark:border-background-dark"></div>
+</div>
+<div class="flex flex-col flex-1 overflow-hidden">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Sarah Jenkins</p>
+<p class="text-[11px] text-slate-500">10:45 AM</p>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 truncate font-medium">We've reviewed your application for the...</p>
+</div>
+</div>
+<!-- List Item with Unread -->
+<div class="flex items-center gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-4 border-transparent">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Tech Solutions Inc logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyewq2rmqviiYX4jtjrxcx1zWZ5C696xnsd0b2kD2g9exj0yKC1b5mTSIAvKhXKxwII6PlwMASlHj30aTKWuMMkTeQ515okS-9wsTj2R-N0iHweBymwkrIOw0h8WUItvevCFcf_Q-z527veX0hyswD8ybKOgmDL4Wx4a3nt0baX-SKe2jLBpd7dLHdJproetIZ28IzzlD0FROgnkJL63vgYosCMzbDOVlwhOPMUnAfXqq_G4k_XrrSZ0Hyc77epns2iM3yCxe5YXU");'></div>
+</div>
+<div class="flex flex-col flex-1 overflow-hidden">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Tech Solutions Inc.</p>
+<p class="text-[11px] text-primary font-bold">2m ago</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-xs text-slate-900 dark:text-white truncate font-bold">Can you join a call tomorrow at 3 PM?</p>
+<div class="size-2 rounded-full bg-primary shrink-0"></div>
+</div>
+</div>
+</div>
+<!-- Regular List Items -->
+<div class="flex items-center gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-4 border-transparent">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Recruiter Alex portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGjDQDIJwE4gxdqdabEoEwCB3GwB-TKzx_Wpcb8MquUMjWEQWoWUYUAj9hgTg3rKdLegf5klMdKJwaiZVvDtXFhx7T6cKf55Y-99KAoTUxJLRxQOvhBK4Mr5E0TgtKVqJj5alWKD1UYw8N0NvMHHzyjtmh8JhmnoWQUo7latQq4r86urkry_l8cvB-IG35KYf5gGY8zlc876-MtNUCLwP5u3sAgJdxgit55mGV6BqArVlfMga5Z1wwskRZpqnVcrVcUpAPyVLC8KQ");'></div>
+</div>
+<div class="flex flex-col flex-1 overflow-hidden">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Alex Thompson</p>
+<p class="text-[11px] text-slate-500">Yesterday</p>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 truncate">Thanks for the update. I'll check with the team.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-l-4 border-transparent">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Maria Garcia profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtXa-bnKSzwOoCtD2yn2XU454d5rMorqSl_RfZaDNQyP8391HJJSmjuwZc-xcBuXF433rm4gQ57N_-R--gLM9lOA0UMpBOZSbPiceZCuU7QZ5sKiz9vgWe6QwASva5tQICU-Dn5FJS1NdhMuqWeAkc4szzir9LphnN1tbRDNGDaxQw3fazCxtEHSYQZvSNGgd_sGVmeJpdAktp1ygHuybnFZKlMTfkXBLnd5MoKlOjNEOR4v2YqtXxWvxcv5ADsuriI0c-hx4JoPM");'></div>
+</div>
+<div class="flex flex-col flex-1 overflow-hidden">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Maria Garcia</p>
+<p class="text-[11px] text-slate-500">Tuesday</p>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 truncate">I've attached the benefits package details.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Pane: Active Chat Window -->
+<section class="flex-1 flex flex-col bg-slate-50 dark:bg-background-dark/50">
+<!-- Chat Header -->
+<div class="h-16 flex items-center justify-between px-6 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 shrink-0">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Sarah Jenkins profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2OIjzKNAL1NnPuMWtg5XOMo73QI7INXie_3DX-flwyEQx3xklfZoXvJzhRKGTfD4RRqUOYxrxcNOz4EQIWmfTqFJGT_oWgRzA9AoPiYjoBgQ9uzwtNMzD87i-buPw9f8dNnwfU16nwy2vvkzczMLF11Tgnpfvj7LWSp-Fdx7nlghmT_5YjoirIUXcgdpXpZB4riaFoir3F27-p5Fmx7ZOSQOaoKJIkaaanl8PAaGwCvvYdlrTleu6UaO-fdWTvb0vLuHycOzRJC0");'></div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Sarah Jenkins</h3>
+<p class="text-[11px] text-slate-500">Recruiter at Innovate Studio • Online</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary border border-primary/30 rounded-lg hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            View Profile
+                        </button>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Job Banner Context -->
+<div class="px-6 py-2 bg-slate-100 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-[11px] font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wider">Regarding: Senior Product Designer Position</p>
+<span class="text-[11px] text-primary font-bold cursor-pointer hover:underline">View Job Details</span>
+</div>
+<!-- Message History Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 flex flex-col">
+<div class="flex justify-center">
+<span class="text-[10px] font-bold text-slate-400 bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded uppercase">Monday, Oct 23</span>
+</div>
+<!-- Received Message -->
+<div class="flex items-end gap-2 max-w-[70%]">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0 mb-1" data-alt="Sarah Jenkins small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSIuyCKSQZXDZuTCLCZhhsD7c_8uGl_Qy4wK47UXKE2eSSz-FmX6DzeKcPkGhJl1hHjUBsP1wDhE-jN5F71WinBgeT-1ecbq8bMIWg7ZOQgy83JU5LqcXtCb5x9Lv01z7oRQwOOPijjehHJAdzaAMOwg9B-Imd7kcj018wO50fXqHAbrQeSe_OJBvKP09M_9gENNSy0OYgV74xG2DGDSEEYuVSaf_lVG0p2UHP_Bx-D1aBObBZSvBAhH0kPFMSzqO8IeDL1wF-DyQ");'></div>
+<div class="flex flex-col gap-1">
+<div class="message-bubble-received bg-white dark:bg-slate-800 p-3 shadow-sm border border-slate-200 dark:border-slate-700">
+<p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">Hi there! We've reviewed your application for the Senior Product Designer role and we're really impressed with your portfolio.</p>
+</div>
+<span class="text-[10px] text-slate-500 ml-1">10:42 AM</span>
+</div>
+</div>
+<!-- Received Message Group -->
+<div class="flex items-end gap-2 max-w-[70%]">
+<div class="size-8 shrink-0"></div>
+<div class="flex flex-col gap-1">
+<div class="message-bubble-received bg-white dark:bg-slate-800 p-3 shadow-sm border border-slate-200 dark:border-slate-700">
+<p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">Would you be available for a quick introductory call later this week? We have slots available on Wednesday and Thursday afternoons.</p>
+</div>
+<span class="text-[10px] text-slate-500 ml-1">10:43 AM</span>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex items-end gap-2 max-w-[70%] self-end flex-row-reverse">
+<div class="flex flex-col gap-1 items-end">
+<div class="message-bubble-sent bg-primary p-3 shadow-sm text-white">
+<p class="text-sm leading-relaxed">Hello Sarah! Thank you so much for reaching out. I'd love to chat more about the role. Wednesday at 2:00 PM works perfectly for me.</p>
+</div>
+<div class="flex items-center gap-1 mr-1">
+<span class="text-[10px] text-slate-500">10:45 AM</span>
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+</div>
+</div>
+</div>
+<!-- New Incoming Placeholder -->
+<div class="flex items-end gap-2 max-w-[70%]">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0 mb-1" data-alt="Sarah Jenkins small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCn4QUJ4yRF6_aocrlLxiQLNNJNFg9wdJagizqtAUltKOpy01wYO6r8Cdh9Z9CcAOR4RWR_Fs1JqK0Bf-5dK9JHsEhNME0KA5gHFZBLyVzGI9mMrrAulHS9SbejuM0WI5_hBUhspGBbrU5JLHxqLyIMJXPuI03Q0Auilyq9kMIB-hlVxyxigm9Dtuk49XGCd9e3kDRPImWAr-O2jbzgyzKisSdpde2Jxw-uzhD1oSaJl8V1uT-mdCMpDJKTOJ2AtK8JLVOmm1AGLEo");'></div>
+<div class="flex flex-col gap-1">
+<div class="message-bubble-received bg-white dark:bg-slate-800 p-3 shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex gap-1 items-center h-4">
+<div class="size-1 bg-slate-400 rounded-full animate-pulse"></div>
+<div class="size-1 bg-slate-400 rounded-full animate-pulse"></div>
+<div class="size-1 bg-slate-400 rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 shrink-0">
+<div class="flex flex-col bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm p-4 resize-none h-24 placeholder:text-slate-500" placeholder="Write your message to Sarah..."></textarea>
+<div class="flex items-center justify-between px-4 py-2 bg-slate-100 dark:bg-slate-800/50">
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">attach_file</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">mood</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">image</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[11px] text-slate-400 hidden sm:block">Press Enter to send</span>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+                                    Send
+                                    <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
